@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>胡淑芸 | 环境设计高级作品集</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: #000000;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* 玻璃态卡片 */
+    .liquid-glass {
+      background: rgba(0, 0, 0, 0.4);
+      background-blend-mode: luminosity;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: none;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .liquid-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.4px;
+      background: linear-gradient(180deg,
+        rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.1) 20%,
+        rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+        rgba(255,255,255,0.1) 80%, rgba(255,255,255,0.3) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .section-border {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .content-overlay {
+      position: relative;
+      z-index: 10;
+    }
+    
+    .portfolio-img {
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+    }
+    .portfolio-card:hover .portfolio-img {
+      transform: scale(1.03);
+      opacity: 1;
+    }
+
+    .cad-board {
+      background-color: #e5e5e5;
+    }
+
+    /* 点击放大样式 */
+    .img-popup {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-black text-white font-sans selection:bg-white selection:text-black">
+
+  <!-- HERO -->
+  <section class="relative w-full h-screen flex flex-col overflow-hidden">
+    <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0"></video>
+    <div class="content-overlay px-6 md:px-12 lg:px-16 pt-6 w-full">
+      <nav class="liquid-glass rounded-xl px-4 py-2 flex items-center justify-between">
+        <div class="text-2xl font-semibold tracking-tight">HSY.</div>
+        <div class="hidden md:flex items-center gap-8 text-sm">
+          <a href="#about" class="transition-colors hover:text-gray-300">个人简介</a>
+          <a href="#nintendo" class="transition-colors hover:text-white font-medium">商业空间</a>
+          <a href="#qingheli" class="transition-colors hover:text-gray-300">选址改造</a>
+          <a href="#residential" class="transition-colors hover:text-gray-300">室内设计</a>
+          <a href="#landscape" class="transition-colors hover:text-gray-300">景观手绘</a>
+        </div>
+        <a href="#contact" class="bg-white text-black px-8 py-2 rounded-lg font-medium hover:bg-gray-100 transition-colors">Start a Chat</a>
+      </nav>
+    </div>
+    <div class="content-overlay px-6 md:px-12 lg:px-16 flex-1 flex flex-col justify-end pb-12 lg:pb-16 w-full">
+      <div class="lg:grid lg:grid-cols-2 lg:items-end w-full gap-8">
+        <div class="max-w-3xl">
+          <h1 id="animated-heading" class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-normal mb-4" style="letter-spacing: -0.04em;"></h1>
+          <p id="fade-subheading" class="text-base md:text-lg text-gray-300 mb-5 opacity-0">
+            胡淑芸 | 广州新华学院 | 艺术设计学-环境设计 <br />
+            致力于重塑空间体验，将视觉美学、人体工程学与商业逻辑完美融合。
+          </p>
+          <div id="fade-buttons" class="flex flex-wrap gap-4 opacity-0">
+            <a href="#nintendo" class="bg-white text-black px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors">查看商业空间项目</a>
+          </div>
+        </div>
+        <div class="flex items-end justify-start lg:justify-end mt-8 lg:mt-0">
+          <div id="fade-tag" class="liquid-glass border border-white/20 px-6 py-3 rounded-xl opacity-0">
+            <p class="text-lg md:text-xl lg:text-2xl font-light">空间设计. 景观规划. 室内改造.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT 两端对齐+无框+文字适中 -->
+  <section id="about" class="py-24 px-6 md:px-12 lg:px-16 max-w-7xl mx-auto section-border">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <div class="lg:col-span-1">
+        <h2 class="text-3xl font-normal tracking-tight mb-6">Profile.</h2>
+        <div class="space-y-2 text-gray-300 font-light leading-relaxed">
+          <p><strong class="text-white font-medium">姓名：</strong>胡淑芸</p>
+          <p><strong class="text-white font-medium">学校：</strong>广州新华学院</p>
+          <p><strong class="text-white font-medium">专业：</strong>艺术设计学 - 环境设计</p>
+          <p><strong class="text-white font-medium">方向：</strong>设计师助理</p>
+        </div>
+      </div>
+      <div class="lg:col-span-2 space-y-3 text-gray-300 text-base leading-relaxed text-justify">
+        <p><strong>建模软件：</strong>SketchUp（SU）、3DMAX、Blender</p>
+        <p><strong>制图软件：</strong>Photoshop（PS）、Adobe Illustrator（AI）</p>
+        <p>具备手绘表现、空间氛围营造及方案表达能力</p>
+        <p><strong>办公软件：</strong>熟练使用 WORD、EXCEL、PPT 等办公软件</p>
+        <p><strong>语言技能：</strong>英语四级、全国普通话二级</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 任天堂 -->
+  <section id="nintendo" class="py-24 px-6 md:px-12 lg:px-16 section-border bg-[#050505]">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-12">
+        <span class="text-xs font-semibold tracking-widest text-gray-500 uppercase mb-2 block">01 — Commercial Space</span>
+        <h2 class="text-4xl md:text-5xl font-normal mb-4 tracking-tight">任天堂场地设计</h2>
+        <p class="text-gray-400 font-mono text-sm">Project Timeline: 26.3.27 - 26.5.15</p>
+      </div>
+
+      <a href="./assets/p4-nin-exterior.jpg" target="_blank" class="portfolio-card liquid-glass p-2 rounded-2xl border border-white/10 mb-16 group block">
+        <div class="overflow-hidden rounded-xl aspect-[21/9]">
+          <img src="./assets/p4-nin-exterior.jpg" class="portfolio-img w-full h-full object-cover opacity-90 img-popup" alt="Nintendo Exterior">
+        </div>
+        <div class="p-3 text-center flex justify-between items-center px-4">
+          <span class="inline-block bg-white/10 text-white text-[10px] px-2 py-1 rounded-sm tracking-wider uppercase">Cover / P4</span>
+          <p class="text-xs text-gray-400">商业空间外立面门头设计</p>
+        </div>
+      </a>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-12 mb-16 items-start">
+        <div class="xl:col-span-6 space-y-6">
+          <h3 class="text-2xl font-medium border-b border-white/10 pb-3 mb-4">品牌文化与受众定位</h3>
+          <ul class="text-gray-300 text-sm space-y-4 font-light leading-relaxed">
+            <li><strong class="text-white font-medium">创造快乐与陪伴：</strong>让所有人感受游戏快乐</li>
+            <li><strong class="text-white font-medium">受众大数据：</strong>覆盖核心玩家、家庭、休闲、怀旧、新用户</li>
+            <li><strong class="text-white">经典IP：</strong>马里奥、皮卡丘情感连接</li>
+          </ul>
+        </div>
+        <div class="xl:col-span-6 space-y-6">
+          <h3 class="text-2xl font-medium border-b border-white/10 pb-3 mb-4">空间创意与人体工程学</h3>
+          <ul class="text-gray-300 text-sm space-y-4 font-light leading-relaxed">
+            <li><strong class="text-white">展厅：</strong>200㎡，红白美学+IP沉浸</li>
+            <li><strong class="text-white">材质：</strong>高光烤漆、亚克力、灯带</li>
+            <li><strong class="text-white">人体工学：</strong>货架1720mm，收银台1100mm，展台1008mm</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="text-2xl font-medium border-b border-white/10 pb-3 mb-8">室内场景效果呈现</h3>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <a href="./assets/p10-nin-main2.jpg" target="_blank" class="lg:col-span-7 portfolio-card liquid-glass p-2 rounded-2xl border border-white/10 group block">
+          <div class="overflow-hidden rounded-xl aspect-video h-full">
+            <img src="./assets/p10-nin-main2.jpg" class="portfolio-img w-full h-full object-cover opacity-90 img-popup" alt="Interior">
+          </div>
+        </a>
+        <a href="./assets/p10-nin-cafe.jpg" target="_blank" class="lg:col-span-5 portfolio-card liquid-glass p-2 rounded-2xl border border-white/10 group block">
+          <div class="overflow-hidden rounded-xl aspect-video h-full">
+            <img src="./assets/p10-nin-cafe.jpg" class="portfolio-img w-full h-full object-cover opacity-90 img-popup" alt="Seating">
+          </div>
+        </a>
+
+        <a href="./assets/p9-nin-figures.jpg" target="_blank" class="lg:col-span-12 portfolio-card liquid-glass p-2 rounded-2xl border border-white/10 group my-2 block">
+          <div class="overflow-hidden rounded-xl aspect-[21/6]">
+            <img src="./assets/p9-nin-figures.jpg" class="portfolio-img w-full h-full object-cover opacity-90 img-popup" alt="Figures">
+          </div>
+        </a>
+
+        <a href="./assets/p9-nin-shelf.jpg" target="_blank" class="lg:col-span-5 portfolio-card liquid-glass p-2 rounded-2xl border border-white/10 group block">
+          <div class="overflow-hidden rounded-xl aspect-video h-full">
+            <img src="./assets/p9-nin-shelf.jpg" class="portfolio-img w-full h-full object-cover opacity-90 img-popup" alt="Shelf">
+          </div>
+        </a>
+        <a href="./assets/p10-nin-main1.jpg" target="_blank" class="lg:col-span-7 portfolio-card liquid-glass p-2 rounded-2xl border border-white/10 group block">
+          <div class="overflow-hidden rounded-xl aspect-video h-full">
+            <img src="./assets/p10-nin-main1.jpg" class="portfolio-img w-full h-full object-cover opacity-90 img-popup" alt="Main">
+          </div>
+        </a>
+      </div>
+
+      <div class="mt-10 text-gray-300 text-base leading-relaxed max-w-4xl">
+        <p class="mb-3">本项目以任天堂品牌文化为核心，打造兼具趣味性、互动性与视觉冲击力的沉浸式体验空间。通过IP符号、色彩系统与灯光设计，强化品牌记忆点，同时兼顾人体工程学与商业动线，让空间既好看又好用。</p>
+        <p>整体风格年轻、活力、未来感，满足全年龄段用户的游玩与打卡需求，实现商业价值与体验感的平衡。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 清和里 -->
+  <section id="qingheli" class="py-24 px-6 md:px-12 lg:px-16 section-border bg-[#050505]">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-12">
+        <span class="text-xs font-semibold tracking-widest text-gray-500 uppercase mb-2 block">02 — Lighting & Renovation</span>
+        <h2 class="text-4xl md:text-5xl font-normal mb-4 tracking-tight">清和里空间改造方案</h2>
+        <p class="text-gray-400 font-mono text-sm">Project Timeline: 25.9.1 - 25.10.10</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="liquid-glass p-6 md:p-8 rounded-2xl border border-white/10 flex flex-col h-full">
+          <h3 class="text-2xl font-medium mb-3 border-b border-white/10 pb-3">前期调查与定位</h3>
+          <p class="text-gray-300 text-sm leading-relaxed font-light mb-6">
+            选址广州天河猎德片区，本地年轻上班族、白领占消费主力，偏爱静谧办公休闲氛围。日常消费注重环境舒适度，偏好安静独处、商务轻洽谈场景，客流集中午晚时段，追求高颜值空间与沉浸式体验，据此打造适配多元需求的复合型咖啡社交空间。
+          </p>
+        </div>
+
+        <div class="liquid-glass p-6 md:p-8 rounded-2xl border border-white/10 flex flex-col h-full">
+          <h3 class="text-2xl font-medium mb-3 border-b border-white/10 pb-3">空间布局分区</h3>
+          <p class="text-gray-300 text-sm leading-relaxed font-light mb-6">一至三楼精细化划分，动线科学合理。</p>
+          <div class="mt-auto grid grid-cols-2 gap-3">
+            <a href="./assets/qh-layout1.png" target="_blank" class="col-span-2 portfolio-card liquid-glass p-1 rounded-lg border border-white/10 group block">
+              <div class="overflow-hidden rounded-lg aspect-video cad-board p-1">
+                <img src="./assets/qh-layout1.png" class="portfolio-img w-full h-full object-contain mix-blend-multiply opacity-80 img-popup" alt="Layout">
+              </div>
+            </a>
+            <a href="./assets/qh-layout2.png" target="_blank" class="col-span-1 portfolio-card liquid-glass p-1 rounded-lg border border-white/10 group block">
+              <div class="overflow-hidden rounded-lg aspect-square cad-board p-1">
+                <img src="./assets/qh-layout2.png" class="portfolio-img w-full h-full object-contain mix-blend-multiply opacity-80 img-popup" alt="Layout2">
+              </div>
+            </a>
+            <a href="./assets/qh-layout3.png" target="_blank" class="col-span-1 portfolio-card liquid-glass p-1 rounded-lg border border-white/10 group block">
+              <div class="overflow-hidden rounded-lg aspect-square cad-board p-1">
+                <img src="./assets/qh-layout3.png" class="portfolio-img w-full h-full object-contain mix-blend-multiply opacity-80 img-popup" alt="Layout3">
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="liquid-glass p-6 md:p-8 rounded-2xl border border-white/10 flex flex-col h-full">
+          <h3 class="text-2xl font-medium mb-3 border-b border-white/10 pb-3">材质与色彩</h3>
+          <p class="text-gray-300 text-sm leading-relaxed font-light mb-6">木质+暖光+布艺，营造静谧治愈氛围。</p>
+          <div class="mt-auto grid grid-cols-2 gap-3">
+            <a href="./assets/qh-mat1.jpg" target="_blank" class="col-span-2 portfolio-card liquid-glass p-1 rounded-lg border border-white/10 group block">
+              <div class="overflow-hidden rounded-lg aspect-video bg-white/5">
+                <img src="./assets/qh-mat1.jpg" class="portfolio-img w-full h-full object-cover opacity-90 img-popup" alt="Material">
+              </div>
+            </a>
+            <a href="./assets/qh-mat2.jpg" target="_blank" class="col-span-1 portfolio-card liquid-glass p-1 rounded-lg border border-white/10 group block">
+              <div class="overflow-hidden rounded-lg aspect-square bg-white/5">
+                <img src="./assets/qh-mat2.jpg" class="portfolio-img w-full h-full object-cover opacity-90 img-popup" alt="Mat2">
+              </div>
+            </a>
+            <a href="./assets/qh-mat3.jpg" target="_blank" class="col-span-1 portfolio-card liquid-glass p-1 rounded-lg border border-white/10 group block">
+              <div class="overflow-hidden rounded-lg aspect-square bg-white/5">
+                <img src="./assets/qh-mat3.jpg" class="portfolio-img w-full h-full object-cover opacity-90 img-popup" alt="Mat3">
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 text-gray-300 text-base leading-relaxed max-w-4xl">
+        <p class="mb-3">清和里项目以“静谧社交”为核心，面向都市年轻群体打造放松、舒适、高颜值的休闲复合空间。整体采用原木、暖光、柔和材质，营造治愈、安静、有质感的氛围。</p>
+        <p>空间功能涵盖独处办公、轻食咖啡、商务洽谈、朋友小聚，实现一空间多用途，满足现代年轻人对舒适与美感的双重需求。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 110平居住空间（已删除新增效果图） -->
+  <section id="residential" class="py-24 px-6 md:px-12 lg:px-16 section-border bg-[#050505]">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-12">
+        <span class="text-xs font-semibold tracking-widest text-gray-500 uppercase mb-2 block">03 — Interior Design</span>
+        <h2 class="text-4xl md:text-5xl font-normal mb-4 tracking-tight">110平居住空间改造</h2>
+        <p class="text-gray-400 font-mono text-sm">Project Timeline: 25.12.4 - 26.2.15</p>
+      </div>
+
+      <a href="./assets/p16-living.jpg" target="_blank" class="portfolio-card liquid-glass p-2 rounded-2xl border border-white/10 mb-16 group block">
+        <div class="overflow-hidden rounded-xl aspect-[21/9] max-h-[400px]">
+          <img src="./assets/p16-living.jpg" class="portfolio-img w-full h-full object-cover opacity-90 img-popup" alt="Living">
+        </div>
+      </a>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-12 mb-16 items-start">
+        <div class="xl:col-span-5 space-y-8">
+          <div>
+            <h3 class="text-2xl font-medium border-b border-white/10 pb-3 mb-4">需求分析</h3>
+            <ul class="text-gray-300 text-sm space-y-4 font-light leading-relaxed">
+              <li><strong class="text-white">屋主：</strong>90后设计夫妻</li>
+              <li><strong class="text-white">需求：</strong>办公、儿童房、客房、客厅互动、收纳</li>
+              <li><strong class="text-white">风格：</strong>简约/北欧/原木/侘寂</li>
+            </ul>
+          </div>
+        </div>
+        <div class="xl:col-span-7 grid grid-cols-2 gap-4">
+          <a href="./assets/p18-plan.png" target="_blank" class="col-span-2 md:col-span-1 portfolio-card liquid-glass p-1.5 rounded-xl border border-white/10 block">
+            <div class="cad-board overflow-hidden rounded-lg aspect-[4/3] p-2">
+              <img src="./assets/p18-plan.png" class="portfolio-img w-full h-full object-contain mix-blend-multiply img-popup" alt="Plan">
+            </div>
+            <p class="text-center text-[11px] text-gray-400 mt-2">平面布置图</p>
+          </a>
+          <a href="./assets/p19-ceiling.png" target="_blank" class="col-span-2 md:col-span-1 portfolio-card liquid-glass p-1.5 rounded-xl border border-white/10 block">
+            <div class="cad-board overflow-hidden rounded-lg aspect-[4/3] p-2">
+              <img src="./assets/p19-ceiling.png" class="portfolio-img w-full h-full object-contain mix-blend-multiply img-popup" alt="Ceiling">
+            </div>
+            <p class="text-center text-[11px] text-gray-400 mt-2">天花灯光图</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- 只保留两张渲染图，排版适中 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <a href="./assets/p20-kitchen.jpg" target="_blank" class="portfolio-card liquid-glass p-2 rounded-2xl border border-white/10 block">
+          <div class="overflow-hidden rounded-xl w-full aspect-[3/4]">
+            <img src="./assets/p20-kitchen.jpg" class="portfolio-img w-full h-full object-cover opacity-90 img-popup" alt="Kitchen">
+          </div>
+        </a>
+        <a href="./assets/p20-bedroom.jpg" target="_blank" class="portfolio-card liquid-glass p-2 rounded-2xl border border-white/10 block">
+          <div class="overflow-hidden rounded-xl w-full aspect-[3/4]">
+            <img src="./assets/p20-bedroom.jpg" class="portfolio-img w-full h-full object-cover opacity-90 img-popup" alt="Bedroom">
+          </div>
+        </a>
+      </div>
+
+      <div class="mt-12 text-gray-300 text-base leading-relaxed max-w-4xl">
+        <p class="mb-3">本项目为110㎡住宅改造，以简约自然、舒适实用为核心，满足年轻设计师夫妇的生活、工作、收纳与家庭互动需求。</p>
+        <p>整体空间采用原木、白色、柔和灯光，打造干净、治愈、有呼吸感的居住氛围，同时强化动线流畅度与收纳系统，让美观与实用完美结合。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 景观手绘 -->
+  <section id="landscape" class="py-24 px-6 md:px-12 lg:px-16 section-border">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-12">
+        <span class="text-xs font-semibold tracking-widest text-gray-500 uppercase mb-2 block">04 — Landscape & Sketching</span>
+        <h2 class="text-4xl md:text-5xl font-normal mb-4 tracking-tight">景观节点与手绘场景表达</h2>
+        <p class="text-gray-300 mt-4 max-w-3xl">通过手绘表达景观空间的光影、植物、结构与氛围，将设计构思以最直观的艺术形式呈现，突出空间层次与自然意境。</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-10">
+        <a href="./assets/sketch-1.jpg" target="_blank" class="portfolio-card liquid-glass p-2 rounded-2xl border border-white/10 group block w-full">
+          <div class="overflow-hidden rounded-xl w-full aspect-[16/9] bg-white/5">
+            <img src="./assets/sketch-1.jpg" class="portfolio-img w-full h-full object-contain img-popup" alt="景观手绘1">
+          </div>
+          <p class="text-center text-sm text-gray-400 mt-3">庭院景观节点</p>
+        </a>
+
+        <a href="./assets/sketch-2.jpg" target="_blank" class="portfolio-card liquid-glass p-2 rounded-2xl border border-white/10 group block w-full">
+          <div class="overflow-hidden rounded-xl w-full aspect-[16/9] bg-white/5">
+            <img src="./assets/sketch-2.jpg" class="portfolio-img w-full h-full object-contain img-popup" alt="景观手绘2">
+          </div>
+          <p class="text-center text-sm text-gray-400 mt-3">休闲景观区</p>
+        </a>
+
+        <a href="./assets/sketch-3.jpg" target="_blank" class="portfolio-card liquid-glass p-2 rounded-2xl border border-white/10 group block w-full">
+          <div class="overflow-hidden rounded-xl w-full aspect-[16/9] bg-white/5">
+            <img src="./assets/sketch-3.jpg" class="portfolio-img w-full h-full object-contain img-popup" alt="景观手绘3">
+          </div>
+          <p class="text-center text-sm text-gray-400 mt-3">入口景观节点</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部 -->
+  <footer id="contact" class="py-16 px-6 md:px-12 lg:px-16 section-border bg-black">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <div>
+        <h2 class="text-3xl font-semibold tracking-tight mb-2">感谢您的观看</h2>
+        <p class="text-gray-400 text-sm">期待以专业的技术与热情，为贵司的设计落地创造价值。</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <div class="liquid-glass border border-white/10 px-6 py-4 rounded-xl flex items-center gap-3">
+          <i data-lucide="phone" class="w-5 h-5 text-gray-300"></i><span class="font-medium text-white">173 2323 2323</span>
+        </div>
+        <div class="liquid-glass border border-white/10 px-6 py-4 rounded-xl flex items-center gap-3">
+          <i data-lucide="mail" class="w-5 h-5 text-gray-300"></i><span class="font-medium text-white">23232323@qq.com</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const headingText = "Shaping tomorrow\nwith vision and action.";
+      const h = document.getElementById('animated-heading');
+      const lines = headingText.split('\n');
+      let html = '';
+      lines.forEach((line, i) => {
+        html += '<div class="block">';
+        line.split('').forEach((c, j) => {
+          const d = 200 + i*300 + j*30;
+          html += `<span style="opacity:0;transform:translateX(-20px);transition:all .6s ease;transition-delay:${d}ms">${c === ' ' ? '&nbsp;' : c}</span>`;
+        });
+        html += '</div>';
+      });
+      h.innerHTML = html;
+      setTimeout(() => {
+        document.querySelectorAll('#animated-heading span').forEach(s => {
+          s.style.opacity = 1;
+          s.style.transform = 'translateX(0)';
+        });
+      }, 100);
+
+      setTimeout(() => {
+        document.getElementById('fade-subheading').classList.add('opacity-100');
+      }, 800);
+      setTimeout(() => {
+        document.getElementById('fade-buttons').classList.add('opacity-100');
+      }, 1200);
+      setTimeout(() => {
+        document.getElementById('fade-tag').classList.add('opacity-100');
+      }, 1400);
+    });
+  </script>
+</body>
+</html>
